@@ -13,8 +13,13 @@ use JSON;
 # Set UTF-8 encoding for output
 binmode(STDOUT, ":utf8");
 
-my $video_url = shift @ARGV or die "Usage: $0 <YouTube_URL> [format]\n";
+my $video_url = shift @ARGV;
 my $format = shift @ARGV || 'best';  # best, mp4, webm, m4a, etc.
+
+if (!$video_url || $video_url eq '--help' || $video_url eq '-h') {
+    print_help();
+    exit 0;
+}
 
 print "YouTube Downloader\n";
 print "URL: $video_url\n";
@@ -61,6 +66,31 @@ sub check_yt_dlp {
     }
 
     return undef;
+}
+
+sub print_help {
+    print "YouTube Downloader - Download YouTube videos using yt-dlp\n\n";
+    print "Usage:\n";
+    print "  perl $0 <YouTube_URL> [format]\n";
+    print "  perl $0 --help\n";
+    print "  perl $0 -h\n\n";
+    print "Arguments:\n";
+    print "  <YouTube_URL>    The URL of the YouTube video to download\n";
+    print "  [format]         Optional format specifier (default: best)\n\n";
+    print "Available formats:\n";
+    print "  best             Best available quality in MP4 (default)\n";
+    print "  mp4              MP4 format\n";
+    print "  webm             WebM format\n";
+    print "  m4a              Audio only in M4A\n";
+    print "  720p, 1080p, etc. Specific resolution\n\n";
+    print "Examples:\n";
+    print "  perl $0 \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"\n";
+    print "  perl $0 \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\" mp4\n";
+    print "  perl $0 \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\" 720p\n\n";
+    print "Requirements:\n";
+    print "  - yt-dlp must be installed (script will check and provide instructions if missing)\n";
+    print "  - Perl modules: LWP::UserAgent, HTTP::Request, etc.\n\n";
+    print "For more information, see README.md\n";
 }
 
 # Create user agent
