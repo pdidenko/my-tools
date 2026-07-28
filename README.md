@@ -2,6 +2,41 @@
 
 A collection of useful scripts and tools.
 
+## Tetris (Terminal)
+
+A classic Tetris clone that runs directly in the terminal, using only Python's
+standard library (`curses`) — no extra packages needed.
+
+### Requirements
+
+- Python 3 (ships with macOS / most Linux distros)
+
+### Usage
+
+```bash
+python3 tetris.py
+```
+
+or, since the script is executable:
+
+```bash
+./tetris.py
+```
+
+### Controls
+
+- `Left` / `Right` — move the piece
+- `Up` — rotate
+- `Down` — soft drop
+- `Space` — hard drop
+- `P` — pause
+- `Q` — quit
+- `R` — restart after game over
+
+Features a 7-bag piece randomizer, next-piece preview, ghost piece showing
+where the current piece will land, scoring, line clearing, and increasing
+speed per level.
+
 ## YouTube Downloader
 
 A Perl script for downloading YouTube videos using yt-dlp.
